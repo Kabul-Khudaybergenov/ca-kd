@@ -1,0 +1,13 @@
+torch>=2.1
+numpy>=1.24
+pandas>=2.0
+pyyaml>=6.0
+onnx>=1.15
+onnxruntime>=1.17
+# real-time pipeline (scripts/realtime.py)
+ultralytics>=8.3
+opencv-python>=4.8
+# tests
+pytest>=7
+# optional: TensorRT engines (scripts/build_trt.py), install from NVIDIA
+# tensorrt>=10.0

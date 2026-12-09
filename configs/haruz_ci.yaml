@@ -1,0 +1,39 @@
+# HARUZ, cross-institution (CI) protocol. Student defaults of the paper (Section 6.1).
+seed: 0
+out_dir: runs/haruz_ci
+data:
+  store: data/haruz.npz            # scripts/prepare_data.py haruz ...
+  protocol: ci
+  test_values: ["INST_TEST"]          # <-- held-out institution ID (CSV column institution_id)
+  val_frac: 0.1
+  T: 64
+  descriptors: data/descriptors_haruz.json   # scripts/select_descriptors.py (defaults used if missing)
+  num_workers: 4
+model:
+  skeleton: coco17
+  channels: [64, 128, 256]
+  strides: [1, 2, 2]
+  t_kernel: 9
+  student_input: fdlf               # fdlf | jm | fdlf_m
+train:
+  epochs: 120
+  batch_size: 64
+  lr: 0.1
+  momentum: 0.9
+  nesterov: true
+  weight_decay: 1.0e-4
+augment:
+  rotation_deg: 15
+  scale: [0.9, 1.1]
+  jitter_var: 0.01
+kd:
+  mode: cakd                        # none | vanilla | dkd | avg | fitnet | cakd
+  tau: 4
+  gamma: 1
+  eta: 1
+  lambda1: 1
+  lambda2: 0.5
+  use_omega: true
+teacher:
+  ckpt: runs/teacher_ci/best.pt
+  omega: runs/omega_ci.json

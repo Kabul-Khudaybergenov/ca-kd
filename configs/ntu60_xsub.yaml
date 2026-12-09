@@ -1,0 +1,27 @@
+# NTU RGB+D 60, cross-subject; 25 Kinect joints, up to two persons, 2D colour projections.
+seed: 0
+out_dir: runs/ntu60_xsub
+data:
+  store: data/ntu60.npz            # scripts/prepare_data.py ntu --dir ... --out data/ntu60.npz
+  protocol: xsub                   # xsub | xview (NTU 120: xsub | xset)
+  val_frac: 0.1
+  T: 64
+  descriptors: data/descriptors_ntu60.json
+  num_workers: 8
+model:
+  skeleton: ntu25
+  student_input: fdlf
+train:
+  epochs: 120
+  batch_size: 64
+  lr: 0.1
+kd:
+  mode: cakd
+  tau: 4
+  gamma: 1
+  eta: 1
+  lambda1: 1
+  lambda2: 0.5
+teacher:
+  ckpt: runs/teacher_ntu60_xsub/best.pt
+  omega: runs/omega_ntu60_xsub.json

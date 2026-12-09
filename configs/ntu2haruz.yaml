@@ -1,0 +1,20 @@
+# NTU -> HARUZ transfer (Section 6.4): NTU 2D colour projections mapped to the 13
+# shared COCO joints (eyes/ears zero, confidence 0), single person, COCO-17 graph.
+# 1) train on the mapped NTU store; 2) evaluate on HARUZ or fine-tune with
+#    --set data.store=data/haruz.npz data.protocol=cc data.few_shot=10 train.init=runs/ntu2haruz/best.pt
+seed: 0
+out_dir: runs/ntu2haruz
+data:
+  store: data/ntu60_coco.npz       # prepare_data.py ntu --to-coco --max-person 1
+  protocol: xsub
+  val_frac: 0.1
+  T: 64
+  descriptors: data/descriptors_haruz.json
+model:
+  skeleton: coco17
+  student_input: fdlf
+kd:
+  mode: cakd
+teacher:
+  ckpt: runs/teacher_ntu2haruz/best.pt
+  omega: runs/omega_ntu2haruz.json

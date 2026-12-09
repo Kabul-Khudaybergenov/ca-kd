@@ -1,0 +1,15 @@
+# Tiny configuration used by tests/test_smoke.py (synthetic data, CPU, 1 epoch).
+seed: 0
+device: cpu
+data:
+  protocol: cc
+  test_values: ["2"]
+  val_frac: 0.25
+  T: 32
+  num_workers: 0
+model:
+  channels: [8, 16, 32]
+train:
+  epochs: 1
+  batch_size: 8
+  amp: false
